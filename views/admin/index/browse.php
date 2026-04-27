@@ -5,13 +5,17 @@ echo head(array('title' => $pageTitle, 'bodyclass' => 'files browse'));
 
 <style>
    .filter-summary {
-      display: block;
+      display: inline-block;
+      background: #fafad2;
+      color: #9F6D00;
+      border: 1px solid rgba(159, 109, 0, 0.25);
+      padding: 5px 15px;
+      border-radius: 50vh;
 
       [class^="results"] {
+         color: #390700;
          font-style: italic;
          font-weight: 600;
-         padding-bottom: 1px;
-         border-bottom: 1px dotted #ccc;
       }
    }
 
@@ -49,7 +53,8 @@ echo head(array('title' => $pageTitle, 'bodyclass' => 'files browse'));
 
       th,
       .mime,
-      .size {
+      .size,
+      .date {
          text-wrap: nowrap;
       }
    }
@@ -187,8 +192,8 @@ echo head(array('title' => $pageTitle, 'bodyclass' => 'files browse'));
                         }
                     ?></span>
          </td>
-         <td><?php echo format_date($file->added); ?></td>
-         <td><?php echo format_date($file->modified); ?></td>
+         <td><span class="date"><?php echo format_date($file->added); ?></span></td>
+         <td><span class="date"><?php echo format_date($file->modified); ?></span></td>
       </tr>
       <?php endforeach; ?>
    </tbody>
